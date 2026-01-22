@@ -108,7 +108,31 @@ All controllers use the `ApiResponse` trait.
 ## 🧪 Testing & Audit
 
 ### Running Tests
-The test suite is isolated and runs in memory for maximum speed.
+The test suite is isolated and runs in **SQLite memory** for maximum speed and zero interference with your dev database.
+
+#### 1. Run All Tests
 ```bash
 ./vendor/bin/sail test
+```
+
+#### 2. Run a Separate Test File (Feature or Unit)
+To test only the Authentication or Translation logic:
+```bash
+# Test Authentication only
+./vendor/bin/sail artisan test --filter AuthenticationTest
+
+# Test Translation API only
+./vendor/bin/sail artisan test --filter TranslationApiTest
+```
+
+#### 3. Run a Specific Test Method
+If you want to test one specific behavior (e.g., just the export performance):
+```bash
+./vendor/bin/sail artisan test --filter it_can_create_a_translation
+```
+
+#### 4. Run with Coverage Report
+To see exactly which lines are covered:
+```bash
+./vendor/bin/sail artisan test --coverage
 ```
