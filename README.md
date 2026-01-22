@@ -35,8 +35,8 @@ Ensure you have **Docker** and **WSL2** (if on Windows) installed.
 ### 2. Setup Steps
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd laravel_test
+git clone https://github.com/saleem189/Translation-Management-API.git
+cd Translation-Management-API
 
 # Install dependencies
 composer install
@@ -66,6 +66,23 @@ The API is fully documented via Swagger.
 2. Copy the `token` from the response.
 3. Click **Authorize** at the top top of the Swagger page and paste your token.
 4. Test any restricted endpoint directly from the UI.
+
+---
+
+## 🚀 Postman Collection
+
+For a more specialized testing experience, a **Postman Collection** is included in the project.
+
+- **Collection File**: `postman/translation_management_api.postman_collection.json`
+- **Raw Link for Import**: [translation_management_api.postman_collection.json](https://raw.githubusercontent.com/saleem189/Translation-Management-API/main/postman/translation_management_api.postman_collection.json)
+
+### How to Import:
+1. Open Postman and click **Import**.
+2. Paste the **Raw Link** above or upload the file from the `postman/` directory.
+3. The collection is pre-configured with:
+   - **Environment Variables**: `baseUrl` and automated `token` saving.
+   - **Test Scripts**: Automatically captures the login token for all subsequent requests.
+   - **Streaming Test**: Specific request for the 100k record export.
 
 ---
 
